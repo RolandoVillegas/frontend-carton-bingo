@@ -1,0 +1,240 @@
+html {
+  height: 100vh;
+  max-width: 100vw;
+  box-sizing: border-box;
+  background-color: rgba(46, 111, 64, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: "Rubik", sans-serif;
+}
+
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+nav {
+  max-width: 100vw;
+  height: 96px;
+  background-color: white;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0rem 1rem;
+  border-bottom: solid 1px rgba(0, 0, 0, 0.15);
+}
+
+nav .logo {
+  padding: 0rem 0.5rem;
+  font-size: 2em;
+  font-weight: 500;
+}
+
+nav .btn {
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  padding: 8px;
+  color: white;
+  background-color: #2e6f40;
+}
+
+main {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+}
+
+main header {
+  height: 120px;
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+main header h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+main header h1 {
+  font-weight: 600;
+}
+
+main header h2,
+main header h3 {
+  margin-top: 4px;
+  font-size: 1em;
+  font-weight: 400;
+  color: rgba(0, 0, 0, 0.36);
+}
+
+main section.controls {
+  height: 100px;
+  background-color: #fff;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2px 16px;
+}
+
+main section.controls .btn {
+  width: 28%;
+  padding: 8px 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 4px;
+  background-color: #2e6f40;
+  color: white;
+  border: none;
+}
+
+main section.controls .btn:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+/* Estilos para la tarjeta de bingo, tanto para el encabezado como para los números de la tarjeta */
+.bingo {
+  display: grid;
+  gap: 8px;
+  justify-content: center;
+  padding: 16px;
+}
+
+/* Estilso para el encabezado B I N G O, que se dibuja como primera fila en la tarjeta */
+.bingo-header {
+  display: grid;
+  grid-template-columns: repeat(5, clamp(60px, 12vw, 88px));
+  gap: 6px;
+  justify-content: center;
+}
+
+.head-cell {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 6px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: center;
+  padding: 10px 0;
+  color: #2e6f40;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+/* Cuerpo de la tarjeta de bingo (matriz de cinco filas por cinco columnas) */
+.bingo-card {
+  display: grid;
+  grid-template-columns: repeat(5, clamp(60px, 12vw, 88px));
+  grid-template-rows: repeat(5, clamp(60px, 12vw, 88px));
+  gap: 6px;
+  justify-content: center;
+}
+
+/* Estilos que se usarán en las casillas (squares) individuales de la tarjeta */
+.square {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 6px;
+  font-size: clamp(18px, 3.5vw, 22px);
+  font-weight: 600;
+  user-select: none;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+  transition: transform 0.08s ease, box-shadow 0.12s ease,
+    background-color 0.2s ease;
+}
+
+.square:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.square:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+/* Estado para casilla (square) marcada */
+.square.marked {
+  background: rgba(46, 111, 64, 0.12);
+  color: #2e6f40;
+  text-decoration: line-through;
+  text-decoration-thickness: 3px;
+  text-decoration-color: #2e6f40;
+}
+
+/* Estilo para casilla "gratis" en el centro */
+.square.free {
+  text-decoration: none;
+  background: #f7f0c2;
+  color: #7a5a00;
+  cursor: default;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+/* Foco accesible */
+.square:focus-visible {
+  outline: 3px solid #2e6f40;
+  outline-offset: 2px;
+}
+
+/* Estilo para controls: centrar y separar elementos */
+section.controls {
+  gap: 12px;
+  justify-content: center;
+}
+
+/* Estilos para los botones */
+section.controls .btn {
+  font-family: inherit;
+  width: 28%;
+  padding: 8px 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 4px; 
+  background-color: #2e6f40;
+  color: white;
+  border: none;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s ease;
+}
+
+section.controls .btn:hover {
+  background-color: #3a8451; 
+}
+
+section.controls .btn:active {
+  transform: scale(0.96);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+
+footer {
+  width: 100vw;
+  height: 40px;
+  background-color: #2e6f40;
+  color: #fff;
+  font-weight: 300;
+  font-size: 0.9em;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

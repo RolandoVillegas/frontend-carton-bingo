@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Importación de fuentes -->
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Iconos -->
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+
+    <!-- Hoja de estilos -->
+    <link rel="stylesheet" href="styles.css" />
+
+    <!-- Título para la pestaña/ventana -->
+    <title>Mi cartón de bingo</title>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">bin.go</div>
+
+      <!-- Se muestra un icono en el botón -->
+      <div class="btn"><i class="material-icons">settings</i></div>
+    </nav>
+
+    <main>
+      <header>
+        <h1 id="title" class="title">Mi cartón de bingo</h1>
+        <h2 id="subtitle" class="subtitle">Alumno: Rolando Villegas</h2>
+        <h3 id="assignment" class="subtitle">
+          Tarea: creación del cliente de bingo.
+        </h3>
+      </header>
+
+      <section aria-label="Cartón de bingo">
+        <!-- Div para dibujar el encabezado y el cuerpo del cartón -->
+        <div
+          id="bingo"
+          class="bingo"
+          role="grid"
+          aria-labelledby="title"
+          aria-colcount="5"
+        >
+          <!-- Fila de encabezados con las letras B I N G O -->
+          <div class="bingo-header" role="row">
+            <div class="head-cell" role="columnheader" aria-colindex="1">B</div>
+            <div class="head-cell" role="columnheader" aria-colindex="2">I</div>
+            <div class="head-cell" role="columnheader" aria-colindex="3">N</div>
+            <div class="head-cell" role="columnheader" aria-colindex="4">G</div>
+            <div class="head-cell" role="columnheader" aria-colindex="5">O</div>
+          </div>
+
+          <!-- En este div se genera el cuerpo del cartón de 5 filas por 5 columnas -->
+          <div
+            id="bingo-card"
+            class="bingo-card"
+            role="rowgroup"
+            aria-rowcount="5"
+          ></div>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="Controles">
+        <button id="btn-new-card" class="btn" type="button">
+          Nuevo cartón
+        </button>
+        <!-- Desafío -->
+        <button id="btn-verify-card" class="btn" type="button">
+          Verificar bingo
+        </button>
+      </section>
+
+    </main>
+    <footer>
+      <p>Rolando Villegas - Programación Frontend - ITS</p>
+    </footer>
+    <!-- Si JavaScript no está activado en el navegador, se muestra el siguiente mensaje -->
+    <noscript>
+      Esta aplicación requiere JavaScript para funcionar. Por favor, activalo en
+      tu navegador.
+    </noscript>
+    <!-- Carga del script para hacer funcionar la aplicación -->
+    <script src="script.js" defer></script>
+  </body>
+</html>
